@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>API Performance Monitor</title>
+</head>
+<body>
+    <h2>API Performance Monitor</h2>
+
+    <input id="url" placeholder="Enter API URL" size="50">
+    <button onclick="monitor()">Monitor</button>
+    <button onclick="viewLogs()">View Logs</button>
+
+    <pre id="output"></pre>
+
+    <script>
+        function monitor() {
+            fetch("/monitor", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ url: url.value })
+            })
+            .then(res => res.json())
+            .then(data => output.innerText = JSON.stringify(data, null, 2));
+        }
+
+        function viewLogs() {
+            fetch("/logs")
+            .then(res => res.json())
+            .then(data => output.innerText = JSON.stringify(data, null, 2));
+        }
+    </script>
+</body>
+</html>
